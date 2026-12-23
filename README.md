@@ -19,6 +19,8 @@ Each folder holds one `SKILL.md`. Its `description` tells Claude when to use the
 
 `CLAUDE.global.md` is the global instructions file, linked as `~/.claude/CLAUDE.md` in each profile. It is not named `CLAUDE.md` so Claude doesn't also load it as project instructions when you work in this repo.
 
+`settings.global.json` is the shared user settings (plugins, deny rules, auto mode), linked as `settings.json` in each profile. Changes made from Claude (`/config`, enabling a plugin) land here, so review `git diff` before committing. Never put tokens or other secrets in it.
+
 ## Install
 
 Link every skill into each Claude profile you use. `~/.claude` is the default profile (also used by Claude Desktop). Add other profiles, such as `~/.claude-office`, to the loop.
@@ -28,6 +30,7 @@ REPO=~/workspace21/netcourier-skills
 for profile in ~/.claude ~/.claude-office; do
   mkdir -p "$profile/skills"
   ln -sfn "$REPO/CLAUDE.global.md" "$profile/CLAUDE.md"
+  ln -sfn "$REPO/settings.global.json" "$profile/settings.json"
   for skill in "$REPO"/*/; do
     ln -sfn "${skill%/}" "$profile/skills/$(basename "$skill")"
   done
