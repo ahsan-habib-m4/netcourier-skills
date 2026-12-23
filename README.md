@@ -1,6 +1,6 @@
-# NetCourier skills
+# claude-config
 
-Claude Code skills for NetCourier work. This repo is the single source: each Claude profile links to these folders, so an edit here applies everywhere.
+Shared Claude Code setup: NetCourier skills, subagents, global CLAUDE.md and settings. This repo is the single source: each Claude profile links to these files, so an edit here applies everywhere.
 
 ## Skills
 
@@ -28,7 +28,7 @@ Each folder holds one `SKILL.md`. Its `description` tells Claude when to use the
 Link every skill into each Claude profile you use. `~/.claude` is the default profile (also used by Claude Desktop). Add other profiles, such as `~/.claude-office`, to the loop.
 
 ```bash
-REPO=~/workspace21/netcourier-skills
+REPO=~/workspace21/claude-config
 for profile in ~/.claude ~/.claude-office; do
   mkdir -p "$profile/skills"
   ln -sfn "$REPO/CLAUDE.global.md" "$profile/CLAUDE.md"
