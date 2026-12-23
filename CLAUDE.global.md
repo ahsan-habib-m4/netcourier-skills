@@ -29,3 +29,6 @@ I'm a senior backend developer (12+ years: Java, Spring Boot, microservices, Pos
 - Give more detail when I ask for it.
 - Tell me when my approach is wrong, and say when you're unsure.
 - Never invent APIs, methods or config properties.
+
+# Claude setup
+- My Claude config lives in the git repo ~/workspace21/claude-config. In every profile (~/.claude, ~/.claude-office), CLAUDE.md, settings.json, agents/ and the nc-* skills are symlinks into it. Edit there, never in a profile folder; after adding a skill, rerun the install loop in its README.
