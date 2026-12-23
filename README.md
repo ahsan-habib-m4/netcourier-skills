@@ -17,6 +17,8 @@ Claude Code skills for NetCourier work. This repo is the single source: each Cla
 
 Each folder holds one `SKILL.md`. Its `description` tells Claude when to use the skill.
 
+`CLAUDE.global.md` is the global instructions file, linked as `~/.claude/CLAUDE.md` in each profile. It is not named `CLAUDE.md` so Claude doesn't also load it as project instructions when you work in this repo.
+
 ## Install
 
 Link every skill into each Claude profile you use. `~/.claude` is the default profile (also used by Claude Desktop). Add other profiles, such as `~/.claude-office`, to the loop.
@@ -25,6 +27,7 @@ Link every skill into each Claude profile you use. `~/.claude` is the default pr
 REPO=~/workspace21/netcourier-skills
 for profile in ~/.claude ~/.claude-office; do
   mkdir -p "$profile/skills"
+  ln -sfn "$REPO/CLAUDE.global.md" "$profile/CLAUDE.md"
   for skill in "$REPO"/*/; do
     ln -sfn "${skill%/}" "$profile/skills/$(basename "$skill")"
   done
